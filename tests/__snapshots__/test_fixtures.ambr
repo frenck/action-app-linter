@@ -46,6 +46,7 @@
 # ---
 # name: test_app[community]
   list([
+    'community/build.yaml: warning: The Supervisor deprecated build.yaml; move the base image, build arguments and labels into the Dockerfile [build-deprecated]',
   ])
 # ---
 # name: test_app[control-character]
@@ -341,11 +342,12 @@
 # ---
 # name: test_app_community[build-single-image]
   list([
-    "build-single-image/build.yaml:2: error: 'build_from' must have a base image per architecture; the Community Apps workflows read it that way [community-build-file]",
+    'build-single-image/build.yaml: warning: The Supervisor deprecated build.yaml; move the base image, build arguments and labels into the Dockerfile [build-deprecated]',
   ])
 # ---
 # name: test_app_community[build]
   list([
+    'build/build.yaml: warning: The Supervisor deprecated build.yaml; move the base image, build arguments and labels into the Dockerfile [build-deprecated]',
     "build/build.yaml:2: error: 'build_from' has no base image for 'aarch64', so the app cannot be built for it [build-arch-missing]",
     "build/build.yaml:4: warning: Architecture 'armv7' is no longer supported since Home Assistant 2025.12; remove it from 'build_from' [deprecated-arch]",
     "build/build.yaml:5: warning: Architecture 'i386' is no longer supported since Home Assistant 2025.12; remove it from 'build_from' [deprecated-arch]",
@@ -358,7 +360,7 @@
 # ---
 # name: test_app_community[community]
   list([
-    'community/build.yaml: error: The build.yaml is missing; the Community Apps workflows read the base image for each architecture from it [community-build-file]',
+    'community/build.yaml: warning: The Supervisor deprecated build.yaml; move the base image, build arguments and labels into the Dockerfile [build-deprecated]',
     "community/config.yaml:3: error: 'version' is '1.2.3'; community apps use 'dev' [community-version]",
   ])
 # ---

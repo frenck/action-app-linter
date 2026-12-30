@@ -37,7 +37,6 @@ def test_app_community(app: str, snapshot: SnapshotAssertion) -> None:
         ("valid", True),
         ("valid-json", False),
         ("valid-json", True),
-        # Not in community mode: a community app needs a build file.
         ("minimal", False),
     ],
 )

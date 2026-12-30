@@ -43,10 +43,9 @@ def build_deprecated(app: App) -> Iterator[Finding]:
     """Flag a build file the Supervisor reads, which it deprecated.
 
     The Supervisor only reads it for apps it builds itself, so not when the
-    app has an image. The Community Apps workflows still read it, so it is
-    not flagged in community mode either.
+    app has an image.
     """
-    if app.build is None or app.community or "image" in app.config.data:
+    if app.build is None or "image" in app.config.data:
         return
 
     yield app.build.finding(
