@@ -68,7 +68,7 @@ def test_github_action(
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     monkeypatch.setenv("INPUT_PATH", "./community")
     monkeypatch.setenv("INPUT_COMMUNITY", "true")
-    monkeypatch.setenv("INPUT_IGNORE", "community-build-file\n")
+    monkeypatch.setenv("INPUT_IGNORE", "build-deprecated\n")
 
     assert main([]) == 1
     output = capsys.readouterr().out.splitlines()

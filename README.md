@@ -97,11 +97,8 @@ Each finding names its rule, so you can look it up here, or skip it with the
 | `translation-filename`       | warning | A translation file is not named after a language code.                        |
 | `unreadable-file`            | error   | A symlinked file of the app that the Supervisor refuses or cannot read.       |
 | `community-version`          | error   | The version of a community app is `dev`; releases set the real one.           |
-| `community-build-file`       | error   | A community app needs a `build.yaml` with a base image per architecture.      |
 
-The last two only run with `community: true`. In that mode `build-deprecated`
-does not run: the Community Apps workflows still read the base images from
-`build.yaml`.
+The last one only runs with `community: true`.
 
 ## Running it locally
 
@@ -139,6 +136,8 @@ changed:
 - Translations are checked, and so are `options` against `schema` and
   `ports_description` against `ports`.
 - `apparmor` must be a boolean; a custom profile goes in `apparmor.txt`.
+- Community apps no longer need a `build.yaml`; the base image goes in the
+  Dockerfile. One that is still there gets a warning.
 - Findings point at the line, and name the rule.
 - The action no longer builds an image when it runs, so it starts in seconds.
 - There is no moving `v3` tag. Pin an exact version, and let Dependabot or

@@ -1,15 +1,18 @@
 # serializer version: 1
 # name: test_real_app[community-example]
   list([
+    'community-example/build.yaml: warning: The Supervisor deprecated build.yaml; move the base image, build arguments and labels into the Dockerfile [build-deprecated]',
   ])
 # ---
 # name: test_real_app[community-node-red]
   list([
+    'community-node-red/build.yaml: warning: The Supervisor deprecated build.yaml; move the base image, build arguments and labels into the Dockerfile [build-deprecated]',
     "community-node-red/config.yaml:27: warning: 'map' type 'addon_config' was renamed; use 'app_config', which needs Supervisor 2026.07 or newer [deprecated-map-type]",
   ])
 # ---
 # name: test_real_app[community-vscode]
   list([
+    'community-vscode/build.yaml: warning: The Supervisor deprecated build.yaml; move the base image, build arguments and labels into the Dockerfile [build-deprecated]',
     "community-vscode/config.yaml:23: warning: 'map' type 'addons' was renamed; use 'local_apps', which needs Supervisor 2026.07 or newer [deprecated-map-type]",
     "community-vscode/config.yaml:25: warning: 'map' type 'all_addon_configs' was renamed; use 'all_app_configs', which needs Supervisor 2026.07 or newer [deprecated-map-type]",
   ])
